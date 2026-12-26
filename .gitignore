@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+.env
+
+# Windows / outils
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+
+# Builds
+build/
+dist/
+# packaging/octotap.spec is versioned
+release/
+*.invalid.json
+Lancer-OctoTap.bat

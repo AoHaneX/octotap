@@ -1,0 +1,69 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "octotap"
+dynamic = ["version"]
+description = "Automatisation locale des clics et des touches pour Windows (suite ReefKit)"
+readme = "README.md"
+authors = [{ name = "AoHane" }]
+# Code under MIT; OctoTap artwork reserved (see LICENSE); bundled Chakra Petch font under OFL.
+license = "MIT AND LicenseRef-OctoTap-Assets AND OFL-1.1"
+license-files = ["LICENSE", "src/octotap/assets/licenses/*.txt"]
+requires-python = ">=3.11"
+# Essentials only: widgets, GUI and network (single instance). No pywin32/pynput: Win32 is called through ctypes.
+dependencies = ["PySide6-Essentials>=6.8,<7"]
+classifiers = [
+    "Environment :: Win32 (MS Windows)",
+    "Intended Audience :: End Users/Desktop",
+    "Natural Language :: French",
+    "Operating System :: Microsoft :: Windows :: Windows 11",
+    "Programming Language :: Python :: 3",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10", "pytest-qt>=4.4,<5", "ruff>=0.14,<1", "mypy>=1.13"]
+audit = ["bandit>=1.9,<2", "pip-audit>=2.10,<3"]
+# Pillow builds the .ico from the PNG icons during the PyInstaller build only.
+build = ["pyinstaller>=6.11,<7", "Pillow>=11,<14"]
+
+[project.gui-scripts]
+octotap = "octotap.__main__:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "octotap.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+octotap = ["assets/backgrounds/*.png", "assets/backgrounds/*.webp", "assets/branding/*.png", "assets/icons/*.png", "assets/icons/ui/*.png", "assets/fonts/*.ttf", "assets/punch/*.webp", "assets/sounds/*.wav", "assets/licenses/*.txt", "assets/*.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+markers = ["real_desktop: injects real input on a real Windows desktop; only runs with OCTOTAP_REAL_DESKTOP=1"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+extend-exclude = ["build", "dist", "release"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "UP"]
+ignore = ["UP042"]  # State keeps (str, Enum): str(State.X) is relied on nowhere, but the change is not needed
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*.py" = ["E402"]
+
+[tool.mypy]
+python_version = "3.11"
+files = ["src/octotap"]
+warn_unused_ignores = true
+check_untyped_defs = true
+
+# Qt widgets are loosely typed in the stubs (attributes shadowing QWidget methods, signals); the GUI is covered by tests.
+[[tool.mypy.overrides]]
+module = "octotap.ui.*"
+ignore_errors = true

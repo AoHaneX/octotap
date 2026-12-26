@@ -1,0 +1,26 @@
+{
+  "convention": 1,
+  "id": "octotap",
+  "appName": "OctoTap",
+  "displayName": "OctoTap",
+  "repository": "AoHaneX/octotap",
+  "executable": "OctoTap.exe",
+  "installer": true,
+  "versionSources": [
+    {
+      "file": "src/octotap/__init__.py",
+      "pattern": "^__version__ = \"([^\"]+)\""
+    }
+  ],
+  "changelog": "CHANGELOG.md",
+  "userData": [
+    {
+      "path": "%LOCALAPPDATA%\\BlueShrimp\\OctoTap",
+      "content": "Réglages, profils AutoTap, macros, planifications, historique des exécutions (compteurs seulement, jamais le texte saisi) et octotap.log (états et sources, jamais les touches)"
+    }
+  ],
+  "notes": [
+    "Application entièrement locale : aucun compte, aucun serveur, aucune télémétrie, aucun appel réseau.",
+    "OctoTap simule des clics et des touches dans la fenêtre cible, sans droits administrateur ; il ne contourne aucune protection de Windows."
+  ]
+}
